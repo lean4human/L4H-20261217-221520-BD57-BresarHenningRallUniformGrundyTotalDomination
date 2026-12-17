@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a real constant $c>0$ such that $\\gamma_{\\mathrm{gr}}^t(G)\\ge c|V(G)|$ for every finite simple bipartite graph $G$ with minimum degree at least two and no cycle of length four?",
+      "id": "uniform-lower-bound",
+      "lean_fragment": "/-- The uniform lower bound asked for in Brešar, Henning and Rall's Question 1. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      G.IsBipartite → BresarNoFourCycle G.Adj → (∀ x, 2 ≤ G.degree x) →\n      c * (Fintype.card V : ℝ) ≤ (bresarGrundyTotal G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite simple bipartite graph $G$ with minimum degree at least two and no cycle of length four?",
+      "id": "eligible-graphs",
+      "lean_fragment": "/-- Four distinct vertices cannot form a cycle of length four. -/\ndef BresarNoFourCycle {Vertex : Type} (adjacency : Vertex → Vertex → Prop) : Prop :=\n  ∀ first second left right, first ≠ second → left ≠ right →\n    first ≠ left → first ≠ right → second ≠ left → second ≠ right →\n    adjacency first left → adjacency first right →\n    adjacency second left → adjacency second right → False\n\nvariable {V : Type} (G : SimpleGraph V) {m : ℕ}\n\n/-- The paper explicitly requires freshness at indices 2 through m. -/\ndef BresarPaperLegal (v : Fin m → V) : Prop :=\n  Function.Injective v ∧\n    ∀ i, 0 < i.val → ∃ w, G.Adj (v i) w ∧ ∀ j, j < i → ¬ G.Adj (v j) w\n\ndef BresarPaperTotal (v : Fin m → V) : Prop :=\n  BresarPaperLegal G v ∧ ∀ w, ∃ i, G.Adj (v i) w\n\nnoncomputable def bresarGrundyTotal {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ := by\n  classical\n  exact Nat.findGreatest (fun m => ∃ v : Fin m → V, BresarPaperTotal G v) (Fintype.card V)\n\n/-- The uniform lower bound asked for in Brešar, Henning and Rall's Question 1. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      G.IsBipartite → BresarNoFourCycle G.Adj → (∀ x, 2 ≤ G.degree x) →\n      c * (Fintype.card V : ℝ) ≤ (bresarGrundyTotal G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal sequence consists of distinct vertices. From the second position onward, each vertex has a neighbor that is adjacent to none of the earlier vertices.",
+      "id": "legal-open-neighborhood-sequence",
+      "lean_fragment": "variable {V : Type} (G : SimpleGraph V) {m : ℕ}\n\n/-- The paper explicitly requires freshness at indices 2 through m. -/\ndef BresarPaperLegal (v : Fin m → V) : Prop :=\n  Function.Injective v ∧\n    ∀ i, 0 < i.val → ∃ w, G.Adj (v i) w ∧ ∀ j, j < i → ¬ G.Adj (v j) w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is total dominating if every vertex of the graph has a neighbor in it.",
+      "id": "total-domination-by-adjacency",
+      "lean_fragment": "def BresarPaperTotal (v : Fin m → V) : Prop :=\n  BresarPaperLegal G v ∧ ∀ w, ∃ i, G.Adj (v i) w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Grundy total domination number is the maximum length of such a total dominating sequence.",
+      "id": "maximum-total-sequence-length",
+      "lean_fragment": "noncomputable def bresarGrundyTotal {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ := by\n  classical\n  exact Nat.findGreatest (fun m => ∃ v : Fin m → V, BresarPaperTotal G v) (Fintype.card V)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e48215816f10a67cd667fa500de5743c1312c5ad",
+  "reading": {
+    "en": {
+      "contribution": "For each proposed positive real multiplier, the proof chooses a sufficiently large prime and constructs a graph from the points and nonvertical lines of the field with that many elements. A point and a line are adjacent when the point lies on the line. The graph is bipartite, has no four-cycle, and every vertex has degree equal to the chosen prime. Counting shows that the length of its longest total dominating sequence is strictly less than the proposed multiplier times its vertex count.",
+      "credit": "Boštjan Brešar, Michael A. Henning and Douglas F. Rall posed Question 1. The cited Trureturing theorem gives a direct Lean refutation. Le Anh Vinh proved the earlier estimate for points and lines in a finite affine plane. Stefaan De Winter, Jeroen Schillewaert and Jacques Verstraete proved the earlier bound for a projective plane. Each estimate implies the negative answer once a long sequence is used to find a large set of points and a large set of lines with no point on any of those lines.",
+      "motivation": "A total dominating sequence lists distinct vertices and reaches every vertex through a neighbor in the list. From the second selection onward, each vertex must have a neighbor that none of the earlier selections reached. The authors asked whether the longest such sequence always has length at least one fixed positive real number times the vertex count, for every finite simple bipartite graph with no four-cycle and with at least two neighbors at every vertex.",
+      "statement": "Does there exist a real constant $c>0$ such that $\\gamma_{\\mathrm{gr}}^t(G)\\ge c|V(G)|$ for every finite simple bipartite graph $G$ with minimum degree at least two and no cycle of length four?",
+      "title": "Brešar, Henning and Rall’s Question 1 on Grundy total domination"
+    },
+    "zh": {
+      "contribution": "对每一个给定的正实数，证明选取一个足够大的素数，并用元素个数等于该素数的有限域构造关联图。图的两类顶点分别是点与非竖直直线，一个点与一条直线相邻当且仅当该点在该直线上。该图是二部图，不含四圈，每个顶点的度都等于所选的素数。计数表明，图中最长全支配序列的长度严格小于给定正实数与顶点数的乘积。",
+      "credit": "Boštjan Brešar、Michael A. Henning 和 Douglas F. Rall 提出了问题一。所引的 Trureturing 定理给出了直接的 Lean 反证。Le Anh Vinh 先前证明了有限仿射平面中点与直线的关联估计。Stefaan De Winter、Jeroen Schillewaert 和 Jacques Verstraete 先前证明了射影平面中的相应上界。由长序列找出两个大集合，一个由点组成，另一个由直线组成，并使点集中的点都不在直线集中的任何直线上，就可由任一估计推出否定答案。",
+      "motivation": "全支配序列由互异顶点组成，图中每个顶点都与序列中至少一个顶点相邻。从第二项起，每个入选顶点都必须有一个未与任何先前入选顶点相邻的邻点。作者问，是否存在同一个正实数，使每个不含四圈且每个顶点至少有两个邻点的有限简单二部图，其最长全支配序列的长度都至少等于该正实数乘以图的顶点数。",
+      "statement": "是否存在实常数 $c>0$，使每个最小度至少为二且不含四圈的有限简单二部图 $G$ 都满足 $\\gamma_{\\mathrm{gr}}^t(G)\\ge c|V(G)|$？",
+      "title": "Brešar、Henning 与 Rall 关于 Grundy 全支配数的问题 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-221520-BD57-BresarHenningRallUniformGrundyTotalDomination",
+  "review_scope": {
+    "boundary_cases": "Graphs of degree exactly two qualify when the other hypotheses hold. The empty carrier is admitted by the pointwise degree test and gives only equality of zeros. The excluded cycle has four distinct vertices. At the first position a neighbor exists on every eligible nonempty graph.",
+    "correspondence": {
+      "conclusion": "The source asks if there is a strictly positive real constant such that every eligible graph has Grundy total domination number at least that constant times its vertex count. The prior proof gives an eligible graph whose number is strictly below the proposed product for every positive real constant.",
+      "correspondence": "The real constant is bound before the graph. Each graph can be represented on a finite vertex type by relabeling. All six pairwise distinctness hypotheses and all four cycle edges occur in the four-cycle test. The Lean inequality puts the smaller quantity first and compares both sides as reals.",
+      "definitions": "A legal sequence consists of distinct vertices. Every selection after the first has a neighbor adjacent to none of the earlier selections. Such a sequence is total dominating if every vertex has a neighbor in it. The Grundy total domination number is the maximum possible length.",
+      "hypotheses": "The graphs are finite, simple and bipartite, every vertex has degree at least two, and four distinct vertices cannot form a cycle of length four. Connected and disconnected graphs are included.",
+      "reviewer": "site-review-8b0p2IviDK35-UqAsMFJ0HiPyKa49NnE9OpLghFdSFw",
+      "scope": "BD57 covers Question 1 of Section 9. Its six numbered Problems independently ask for the upper-bound equality class, a tree algorithm, the cubic and four-regular extremal classes, equality of total and Grundy total domination at values at least four, and equality with twice the closed-neighborhood Grundy domination number.",
+      "source_statement": "Boštjan Brešar, Michael A. Henning and Douglas F. Rall, Total Dominating Sequences in Graphs, arXiv:1601.07525v1, Section 9, Question 1, page 18. Section 1, page 2 gives the legal sequence and maximum. Section 2, page 3 specifies the neighborhood and degree conventions. https://arxiv.org/pdf/1601.07525v1#page=18"
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the cycle exclusion, legal and total domination conditions, and maximum length. The pinned Trureturing proof uses affine-line uniqueness and the four-cycle-free pair-counting bound to derive its own finite-field estimate. Vinh's affine estimate and De Winter, Schillewaert and Verstraete's projective estimate are earlier literature implications through the sequence argument. https://doi.org/10.1016/j.ejc.2011.06.008 https://doi.org/10.37236/2831",
+    "domains": "One strictly positive real multiplier, all finite simple bipartite graphs of minimum degree at least two with no four-cycle, and natural sequence lengths bounded by the number of vertices.",
+    "nonvacuity": "The six-cycle and its disjoint unions belong to the class. For every proposed constant, an affine incidence graph over a sufficiently large prime field has every vertex of degree equal to the prime and has a Grundy total domination number strictly below the proposed lower bound.",
+    "preparer": "site-publication-e48215816f10a67cd667fa500de5743c1312c5ad",
+    "reviewer": "site-review-8b0p2IviDK35-UqAsMFJ0HiPyKa49NnE9OpLghFdSFw",
+    "source_sha256": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa",
+    "target_digest": "bf95d26d1a07c3f2aa4ba65679f7705bb055cd3fe560a5677fd9d8fc7e789e21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boštjan Brešar",
+      "Michael A. Henning",
+      "Douglas F. Rall"
+    ],
+    "locator": "arXiv:1601.07525v1, §9, Question 1, p. 18",
+    "path": "README.md",
+    "prior_credit": "Boštjan Brešar, Michael A. Henning and Douglas F. Rall asked Question 1. Trureturing’s Lean proof refutes the bound using bipartite graphs of points and nonvertical lines over prime fields. Earlier incidence estimates by Le Anh Vinh and by Stefaan De Winter, Jeroen Schillewaert and Jacques Verstraete also imply the negative answer after reducing a long legal sequence to two large sets with no incidences between them.",
+    "revision": "e48215816f10a67cd667fa500de5743c1312c5ad",
+    "sha256": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa"
+  },
+  "source_digest": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa",
+  "sources": {
+    "README.md": {
+      "sha256": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Bipartite\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Nat.Find\nimport Mathlib.Basic.Real.Basic\n\n/-- Four distinct vertices cannot form a cycle of length four. -/\ndef BresarNoFourCycle {Vertex : Type} (adjacency : Vertex → Vertex → Prop) : Prop :=\n  ∀ first second left right, first ≠ second → left ≠ right →\n    first ≠ left → first ≠ right → second ≠ left → second ≠ right →\n    adjacency first left → adjacency first right →\n    adjacency second left → adjacency second right → False\n\nvariable {V : Type} (G : SimpleGraph V) {m : ℕ}\n\n/-- The paper explicitly requires freshness at indices 2 through m. -/\ndef BresarPaperLegal (v : Fin m → V) : Prop :=\n  Function.Injective v ∧\n    ∀ i, 0 < i.val → ∃ w, G.Adj (v i) w ∧ ∀ j, j < i → ¬ G.Adj (v j) w\n\ndef BresarPaperTotal (v : Fin m → V) : Prop :=\n  BresarPaperLegal G v ∧ ∀ w, ∃ i, G.Adj (v i) w\n\nnoncomputable def bresarGrundyTotal {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ := by\n  classical\n  exact Nat.findGreatest (fun m => ∃ v : Fin m → V, BresarPaperTotal G v) (Fintype.card V)\n\n/-- The uniform lower bound asked for in Brešar, Henning and Rall's Question 1. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      G.IsBipartite → BresarNoFourCycle G.Adj → (∀ x, 2 ≤ G.degree x) →\n      c * (Fintype.card V : ℝ) ≤ (bresarGrundyTotal G : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "bf95d26d1a07c3f2aa4ba65679f7705bb055cd3fe560a5677fd9d8fc7e789e21"
+  },
+  "target_id": "proposition"
+}

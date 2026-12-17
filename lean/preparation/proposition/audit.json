@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant is strictly greater than zero. The proposed comparison permits equality. The empty graph contributes only the true comparison of zero with zero.",
+      "clause": "uniform-lower-bound",
+      "conclusion": "The number of vertices multiplied by the common constant is at most the Grundy total domination number. Writing the Grundy total domination number first gives the greater-than-or-equal relation in the source and both localizations.",
+      "definitions": "The product of the constant and the number of vertices is compared with the Grundy total domination number after both natural-number counts are viewed as real numbers.",
+      "dependencies": "The theorem uses real arithmetic on the natural vertex count and maximum sequence length. Every finite graph can be relabeled on a finite type of this universe, preserving those counts and the graph hypotheses.",
+      "hypotheses": "The graph is finite, simple, bipartite, has no cycle of length four, and every vertex has at least two neighbors.",
+      "nonvacuity": "The cycle on six vertices qualifies. The prime-field incidence family gives arbitrarily large qualifying graphs and a strict violation for each proposed positive constant.",
+      "quantifiers": "The existential quantifier chooses one strictly positive real constant before the universal quantifier over vertex types, finite structures and graphs. The same constant must therefore work for every eligible graph.",
+      "scope_and_credit": "Section 9, Question 1, page 18 asks “Does there exist a positive constant c such that” the displayed lower bound holds for every graph in the stated class. The cited Trureturing result at lines 531 through 536 proves the negation of the corresponding positive assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices of degree exactly two are allowed and higher degrees are allowed. Connected and disconnected graphs both qualify when their vertices satisfy the hypotheses. Four distinct vertices are required for the cycle test, so repeating a vertex does not create a forbidden cycle.",
+      "clause": "eligible-graphs",
+      "conclusion": "The Lean hypotheses express the finite simple bipartite graph class with degree at least two at every vertex and no cycle of length four.",
+      "definitions": "A simple graph has symmetric, loopless adjacency. Bipartiteness requires that edges run between the two parts. A quadruple with both vertices in one pair adjacent to both vertices in the other pair forms a cycle of length four. All six distinctness comparisons are present.",
+      "dependencies": "Mathlib supplies finite simple graphs, degree, and bipartiteness. The body of the frozen four-cycle predicate agrees with the one in the pinned upstream pair-counting module.",
+      "hypotheses": "The vertex type is finite, adjacency is decidable, the graph is bipartite, the four-cycle test holds, and each vertex has degree at least two. Finite graph adjacency can be made decidable classically.",
+      "nonvacuity": "A cycle on six vertices and the disjoint union of two such cycles witness the connected and disconnected cases. The prime-field family witnesses unbounded degree.",
+      "quantifiers": "The target quantifies over all finite vertex types and their simple graphs. The degree test applies to every vertex. The cycle test ranges over all quadruples of pairwise distinct vertices.",
+      "scope_and_credit": "Section 9 asks about a “bipartite graph G with no 4-cycles and with minimum degree at least 2?” The English contribution value now says “requiring minimum degree at least two” in both the corrected administrative record and the frozen README, in agreement with the Chinese value and the pointwise Lean degree test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The freshness condition is vacuous for a sequence of length zero or one. In every eligible nonempty graph the first selected vertex has a neighbor by the degree condition.",
+      "clause": "legal-open-neighborhood-sequence",
+      "conclusion": "The definition implements the legal open-neighborhood sequence in Section 1, including its first-position convention.",
+      "definitions": "Injectivity makes the selected vertices distinct. Freshness concerns adjacency, which gives the open neighborhood. The witness may depend on the position.",
+      "dependencies": "The source is Section 1, page 2, displayed condition one. Upstream lines 38 through 41 use the same definition. Lines 46 through 80 derive the formulation with a neighbor witness for every position when each vertex has a neighbor.",
+      "hypotheses": "The second position has index one in Lean. Positive indices therefore capture exactly the positions where the paper imposes freshness.",
+      "nonvacuity": "On the six-cycle, two consecutive vertices form a legal sequence. The second has a neighbor outside the open neighborhood of the first.",
+      "quantifiers": "The sequence has one vertex at each position below its length. At every position after the first, some vertex is adjacent to the current selection and is adjacent to none of the selections at strictly earlier positions.",
+      "scope_and_credit": "Section 1 specifies a “sequence of distinct vertices of G.” Its displayed open-neighborhood condition “holds for every i ∈ {2, . . . , k}.” Both language versions preserve distinctness and the second-position convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty sequence covers the empty graph. In a nonempty graph a singleton cannot totally dominate its own vertex, since simple graphs have no loops.",
+      "clause": "total-domination-by-adjacency",
+      "conclusion": "Every vertex, including each selected vertex, has a neighbor among the selections.",
+      "definitions": "Total domination adds coverage of the whole graph by the open neighborhoods of the selected vertices to the legality requirements.",
+      "dependencies": "Section 1, page 2 defines total dominating sequences and Section 2, page 3 specifies open-neighborhood coverage of every vertex. Upstream lines 43 and 44 use the same condition.",
+      "hypotheses": "The sequence already satisfies injectivity and the second-position freshness condition.",
+      "nonvacuity": "On a finite graph without isolated vertices, an uncovered vertex has a neighbor that can be appended. The new selection is distinct from all earlier ones because the uncovered vertex is adjacent to none of them. Repeating this step terminates in a total dominating sequence.",
+      "quantifiers": "For each vertex of the graph there must be a position in the legal sequence whose selected vertex is adjacent to it. The position may depend on the vertex.",
+      "scope_and_credit": "Section 1 requires the selected vertices to form a total dominating set. Section 2 describes such a set as one “such that every vertex is adjacent to a vertex in S”. Both language versions preserve this graph-wide coverage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph attains zero by the empty total dominating sequence. The greatest-length search attains a legal total dominating sequence on every graph satisfying the target hypotheses.",
+      "clause": "maximum-total-sequence-length",
+      "conclusion": "The maximum models the Grundy total domination number from Section 1, page 2.",
+      "definitions": "Distinct selected vertices bound the length by the number of vertices. Lean takes the greatest eligible natural length within that bound.",
+      "dependencies": "Mathlib supplies the finite vertex count and the bounded greatest-number search. Upstream lines 413 through 471 use the same maximum and prove its attainment under the no-isolated-vertices condition.",
+      "hypotheses": "Finiteness bounds the search. Minimum degree at least two ensures nonempty graphs have no isolated vertices, so a total dominating sequence exists.",
+      "nonvacuity": "The source's Proposition 6.1 gives maximum length four for the six-cycle. The pinned refutation proves that the maximum is attained in each of its counterexample graphs and bounds that length.",
+      "quantifiers": "For each graph, the search ranges over lengths from zero through its number of vertices. A length is eligible when some total dominating sequence has that length.",
+      "scope_and_credit": "Section 1 defines the invariant using “the maximum length of a total dominating sequence in G”. Both language versions preserve the maximum over total dominating sequences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d82f4f73bd2b7f40ee69935183528e92e1ac389fcecfe2badcae9ccddc1f49b",
+  "repository": "lean4human/L4H-20261217-221520-BD57-BresarHenningRallUniformGrundyTotalDomination",
+  "reviewer_operation": "site-review-8b0p2IviDK35-UqAsMFJ0HiPyKa49NnE9OpLghFdSFw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I reproduced Original.txt byte for byte from the arXiv version one PDF using layout extraction. Section 9, Question 1, page 18 supplies the uniform positive constant, graph restrictions and weak lower bound. Section 1, page 2 supplies the legal sequence, total domination and maximum, and Section 2, page 3 specifies adjacency coverage and the degree convention. The preceding open-twin-free examples contain four-cycles. The six separately numbered Problems on pages 18 and 19 and the computational questions of Section 8 have their own statements. The five audited clauses cover Question 1 and the definitions it uses. https://arxiv.org/pdf/1601.07525v1#page=18\n\nI matched the README and Lean file byte for byte against the files at the corrected source commit. The embedded administrative Lean and the previous frozen target have the same bytes and SHA-256 digest. Each of the five proposal excerpts occurs verbatim in the corrected README, and each accompanying Lean fragment is a contiguous slice of the corrected target. I separately checked the corresponding excerpts against the paper extraction. https://github.com/lean4human/L4H-20261217-221520-BD57-BresarHenningRallUniformGrundyTotalDomination/blob/e48215816f10a67cd667fa500de5743c1312c5ad/README.md https://github.com/lean4human/L4H-20261217-221520-BD57-BresarHenningRallUniformGrundyTotalDomination/blob/e48215816f10a67cd667fa500de5743c1312c5ad/lean/targets/proposition/Target.lean\n\nThe English contribution value adds exactly “at least” to the degree threshold. It matches the requested correction, the English and Chinese statements, the Chinese value and the Lean test. The administrative content otherwise matches the earlier content. The README carries forward the previous text and adds the attribution, previous commit, Chinese statement and bilingual value blocks, which agree with the administrative record. All six saved TeX annotations match the bilingual statements in order and have both MathML and visible HTML. The original authors and references retain their stated roles. The open-question tag describes how the assertion appears in the 2016 paper.\n\nUpstream.lean matches the pinned Trureturing source byte for byte. I compared the legal and total sequence definitions, the bounded maximum, and the uniform proposition after accounting for identifier names. The imported four-cycle predicate has the same body. The upstream result directly refutes the assertion. The incidence graphs have two parts of size the square of the prime and degree equal to the prime at each vertex. Two distinct points lie on at most one of the nonvertical lines. Splitting each side's selections into early and late selections yields sets with no incidences, using distinct fresh neighbors of the late selections. The formal pair-counting bound makes the square of any legal sequence length at most sixteen times the cube of the prime. A prime greater than four divided by the square of the proposed multiplier yields a strict counterexample. This review checked the pinned proof source and its correspondence. https://github.com/the-omega-institute/trureturing/blob/58ce7c8d7b7a9325eceba70be1754eafbaad9643/D5/S3/Combinatorics/Graph/Domination/BresarHenningRallGrundyRefutation.lean#L523-L536\n\nVinh's affine estimate and De Winter, Schillewaert and Verstraete's projective estimate bound the product of the sizes of incidence-free point and line sets by at most a constant times the cube of the field or plane order. The same sequence split bounds the sequence length by a constant times that order to the power three halves, while the number of vertices grows quadratically. This yields the negative answer and supports the bilingual credit for the earlier estimates. The Trureturing theorem supplies the explicit formal refutation. https://doi.org/10.1016/j.ejc.2011.06.008 https://doi.org/10.37236/2831",
+  "source_digest": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa",
+  "target_id": "proposition"
+}

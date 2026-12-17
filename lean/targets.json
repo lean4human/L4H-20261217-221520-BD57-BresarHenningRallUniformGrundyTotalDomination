@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "bf95d26d1a07c3f2aa4ba65679f7705bb055cd3fe560a5677fd9d8fc7e789e21",
       "source": {
-        "revision": "db4d0601b93bb255162c451c243a1508feb09eea",
+        "revision": "e48215816f10a67cd667fa500de5743c1312c5ad",
         "path": "README.md",
-        "sha256": "e829f44ff4fa461298ec5be03bda4d6bfeba2a1f4f300366a39f61595e7b63bd",
+        "sha256": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa",
         "authors": [
           "Boštjan Brešar",
           "Michael A. Henning",
@@ -30,7 +30,7 @@
         "en": {
           "statement": "Does there exist a real constant $c>0$ such that $\\gamma_{\\mathrm{gr}}^t(G)\\ge c|V(G)|$ for every finite simple bipartite graph $G$ with minimum degree at least two and no cycle of length four?",
           "title": "Brešar, Henning and Rall’s Question 1 on Grundy total domination",
-          "value": "The question asks whether excluding four-cycles and requiring minimum degree two forces a linear lower bound that is independent of the graph. The formal refutation bounds legal sequences on an unbounded family of regular bipartite incidence graphs and makes the ratio of the Grundy total domination number to the order arbitrarily small."
+          "value": "The question asks whether excluding four-cycles and requiring minimum degree at least two forces a linear lower bound that is independent of the graph. The formal refutation bounds legal sequences on an unbounded family of regular bipartite incidence graphs and makes the ratio of the Grundy total domination number to the order arbitrarily small."
         },
         "zh": {
           "statement": "是否存在实常数 $c>0$，使每个最小度至少为二且不含四圈的有限简单二部图 $G$ 都满足 $\\gamma_{\\mathrm{gr}}^t(G)\\ge c|V(G)|$？",

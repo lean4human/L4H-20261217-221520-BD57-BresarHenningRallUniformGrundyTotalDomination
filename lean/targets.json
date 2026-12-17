@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bf95d26d1a07c3f2aa4ba65679f7705bb055cd3fe560a5677fd9d8fc7e789e21",
-      "source": {
-        "revision": "e48215816f10a67cd667fa500de5743c1312c5ad",
-        "path": "README.md",
-        "sha256": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa",
-        "authors": [
-          "Boštjan Brešar",
-          "Michael A. Henning",
-          "Douglas F. Rall"
-        ],
-        "locator": "arXiv:1601.07525v1, §9, Question 1, p. 18",
-        "prior_credit": "Boštjan Brešar, Michael A. Henning and Douglas F. Rall asked Question 1. Trureturing’s Lean proof refutes the bound using bipartite graphs of points and nonvertical lines over prime fields. Earlier incidence estimates by Le Anh Vinh and by Stefaan De Winter, Jeroen Schillewaert and Jacques Verstraete also imply the negative answer after reducing a long legal sequence to two large sets with no incidences between them."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real constant $c>0$ such that $\\gamma_{\\mathrm{gr}}^t(G)\\ge c|V(G)|$ for every finite simple bipartite graph $G$ with minimum degree at least two and no cycle of length four?",
@@ -37,7 +23,45 @@
           "title": "Brešar、Henning 与 Rall 关于 Grundy 全支配数的问题 1",
           "value": "问题问的是，排除四圈并要求最小度至少为二，是否能得到与具体图无关的线性下界。形式化反证在一族阶数无上界的正则二部关联图上限制合法序列的长度，使 Grundy 全支配数与顶点数之比可以任意小。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Graphs of degree exactly two qualify when the other hypotheses hold. The empty carrier is admitted by the pointwise degree test and gives only equality of zeros. The excluded cycle has four distinct vertices. At the first position a neighbor exists on every eligible nonempty graph.",
+        "correspondence": {
+          "conclusion": "The source asks if there is a strictly positive real constant such that every eligible graph has Grundy total domination number at least that constant times its vertex count. The prior proof gives an eligible graph whose number is strictly below the proposed product for every positive real constant.",
+          "correspondence": "The real constant is bound before the graph. Each graph can be represented on a finite vertex type by relabeling. All six pairwise distinctness hypotheses and all four cycle edges occur in the four-cycle test. The Lean inequality puts the smaller quantity first and compares both sides as reals.",
+          "definitions": "A legal sequence consists of distinct vertices. Every selection after the first has a neighbor adjacent to none of the earlier selections. Such a sequence is total dominating if every vertex has a neighbor in it. The Grundy total domination number is the maximum possible length.",
+          "hypotheses": "The graphs are finite, simple and bipartite, every vertex has degree at least two, and four distinct vertices cannot form a cycle of length four. Connected and disconnected graphs are included.",
+          "reviewer": "site-review-8b0p2IviDK35-UqAsMFJ0HiPyKa49NnE9OpLghFdSFw",
+          "scope": "BD57 covers Question 1 of Section 9. Its six numbered Problems independently ask for the upper-bound equality class, a tree algorithm, the cubic and four-regular extremal classes, equality of total and Grundy total domination at values at least four, and equality with twice the closed-neighborhood Grundy domination number.",
+          "source_statement": "Boštjan Brešar, Michael A. Henning and Douglas F. Rall, Total Dominating Sequences in Graphs, arXiv:1601.07525v1, Section 9, Question 1, page 18. Section 1, page 2 gives the legal sequence and maximum. Section 2, page 3 specifies the neighborhood and degree conventions. https://arxiv.org/pdf/1601.07525v1#page=18"
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the cycle exclusion, legal and total domination conditions, and maximum length. The pinned Trureturing proof uses affine-line uniqueness and the four-cycle-free pair-counting bound to derive its own finite-field estimate. Vinh's affine estimate and De Winter, Schillewaert and Verstraete's projective estimate are earlier literature implications through the sequence argument. https://doi.org/10.1016/j.ejc.2011.06.008 https://doi.org/10.37236/2831",
+        "domains": "One strictly positive real multiplier, all finite simple bipartite graphs of minimum degree at least two with no four-cycle, and natural sequence lengths bounded by the number of vertices.",
+        "evidence": {
+          "audit_sha256": "c5362e167bbdc7f93a6e8681b6aa238c70a9e2790e31acb41d13ebe6d777237a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d82f4f73bd2b7f40ee69935183528e92e1ac389fcecfe2badcae9ccddc1f49b"
+        },
+        "nonvacuity": "The six-cycle and its disjoint unions belong to the class. For every proposed constant, an affine incidence graph over a sufficiently large prime field has every vertex of degree equal to the prime and has a Grundy total domination number strictly below the proposed lower bound.",
+        "preparer": "site-publication-e48215816f10a67cd667fa500de5743c1312c5ad",
+        "reviewer": "site-review-8b0p2IviDK35-UqAsMFJ0HiPyKa49NnE9OpLghFdSFw",
+        "source_sha256": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa",
+        "target_digest": "bf95d26d1a07c3f2aa4ba65679f7705bb055cd3fe560a5677fd9d8fc7e789e21"
+      },
+      "source": {
+        "authors": [
+          "Boštjan Brešar",
+          "Michael A. Henning",
+          "Douglas F. Rall"
+        ],
+        "locator": "arXiv:1601.07525v1, §9, Question 1, p. 18",
+        "path": "README.md",
+        "prior_credit": "Boštjan Brešar, Michael A. Henning and Douglas F. Rall asked Question 1. Trureturing’s Lean proof refutes the bound using bipartite graphs of points and nonvertical lines over prime fields. Earlier incidence estimates by Le Anh Vinh and by Stefaan De Winter, Jeroen Schillewaert and Jacques Verstraete also imply the negative answer after reducing a long legal sequence to two large sets with no incidences between them.",
+        "revision": "e48215816f10a67cd667fa500de5743c1312c5ad",
+        "sha256": "7f479e7c95faa12a48d0bbb10c2da711d4d8815130b17468f4be9c1c5f62b0aa"
+      },
+      "state": "ready",
+      "target_digest": "bf95d26d1a07c3f2aa4ba65679f7705bb055cd3fe560a5677fd9d8fc7e789e21"
     }
   }
 }
